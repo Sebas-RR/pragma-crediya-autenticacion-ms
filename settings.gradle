@@ -1,7 +1,5 @@
 pluginManagement {
     repositories {
-        //mavenLocal()
-        //maven { url = '...' }
         gradlePluginPortal()
     }
 }
@@ -14,9 +12,17 @@ buildCache {
 
 rootProject.name = 'crediya-autenticacion-ms'
 
-include ':app-service'
+// Core
 include ':model'
+project(':model').projectDir = file('domain/model')
+
 include ':usecase'
-project(':app-service').projectDir = file('./applications/app-service')
-project(':model').projectDir = file('./domain/model')
-project(':usecase').projectDir = file('./domain/usecase')
+project(':usecase').projectDir = file('domain/usecase')
+
+include ':entry-points:reactive-web'
+project(':entry-points:reactive-web').projectDir = file('infrastructure/entry-points/reactive-web')
+
+include ':driven-adapters:sql-repository'
+project(':driven-adapters:sql-repository').projectDir = file('infrastructure/driven-adapters/sql-repository')
+
+include 'applications:app-service'

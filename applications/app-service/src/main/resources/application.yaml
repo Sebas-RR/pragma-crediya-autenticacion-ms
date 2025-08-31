@@ -2,28 +2,17 @@ server:
   port: 8080
 
 spring:
-  application:
-    name: crediya-autenticacion-ms
   r2dbc:
     url: r2dbc:postgresql://localhost:5432/crediya_auth
     username: postgres
     password: admin
-
+  datasource:
+    url: jdbc:postgresql://localhost:5432/crediya_auth
+    username: postgres
+    password: admin
   flyway:
     enabled: true
-    url: jdbc:postgresql://localhost:5432/crediya_auth
-    user: postgres
-    password: admin
     locations: classpath:db/migration
+    schemas: public
     baseline-on-migrate: true
-
-springdoc:
-  api-docs:
-    enabled: true
-  swagger-ui:
-    path: /swagger-ui.html
-
-logging:
-  level:
-    root: INFO
-    org.springframework.r2dbc: INFO
+    validate-on-migrate: true

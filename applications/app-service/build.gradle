@@ -1,9 +1,11 @@
 apply plugin: 'org.springframework.boot'
 
 dependencies {
-	testImplementation 'com.fasterxml.jackson.core:jackson-databind'
+    testImplementation 'com.fasterxml.jackson.core:jackson-databind'
     implementation project(':model')
     implementation project(':usecase')
+    implementation project(':driven-adapters:sql-repository')
+    implementation project(':entry-points:reactive-web')
 
     // --- Spring core ---
     implementation 'org.springframework.boot:spring-boot-starter'
@@ -46,3 +48,4 @@ bootJar {
     // Sets output jar name
     archiveFileName = "${project.getParent().getName()}.${archiveExtension.get()}"
 }
+
